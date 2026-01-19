@@ -1,0 +1,16 @@
+# Secrets
+.env
+**/.env
+
+# Python
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Django local db/logs
+**/db.sqlite3
+
+# Node
+**/node_modules/
+
