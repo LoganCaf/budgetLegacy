@@ -3,10 +3,9 @@
 // read env vars from .env file
 require('dotenv').config();
 const { Configuration, PlaidApi, Products, PlaidEnvironments} = require('plaid');
+const { randomUUID } = require('node:crypto');
 const util = require('util');
-const { v4: uuidv4 } = require('uuid');
 const express = require('express');
-const bodyParser = require('body-parser');
 const moment = require('moment');
 const cors = require('cors');
 
@@ -75,11 +74,11 @@ const client = new PlaidApi(configuration);
 
 const app = express();
 app.use(
-  bodyParser.urlencoded({
+  express.urlencoded({
     extended: false,
   }),
 );
-app.use(bodyParser.json());
+app.use(express.json());
 app.use(cors());
 
 const sendInfo = (response) =>
@@ -173,7 +172,7 @@ app.post(
             // This should correspond to a unique id for the current user.
             // Typically, this will be a user ID number from your application.
             // Personally identifiable information, such as an email address or phone number, should not be used here.
-            client_user_id: uuidv4(),
+            client_user_id: randomUUID(),
           },
           // Institutions from all listed countries will be shown.
           country_codes: PLAID_COUNTRY_CODES,
